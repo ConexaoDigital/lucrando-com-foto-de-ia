@@ -1,0 +1,187 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pack Master IA - Fotos Profissionais</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --verde: #00d640;
+            --vermelho: #ff3b3b;
+            --fundo: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Montserrat', sans-serif; background: var(--fundo); color: #333; overflow-x: hidden; }
+
+        /* --- BARRA TOPO --- */
+        .barra-top {
+            background: #ff0000; color: #fff; text-align: center; padding: 10px;
+            font-weight: 900; font-size: 0.8rem; position: fixed; width: 100%; top: 0; z-index: 1000;
+        }
+
+        .container { max-width: 600px; margin: 0 auto; padding: 60px 15px 20px; }
+
+        .banner-principal {
+            width: 100%; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 20px 0; display: block;
+        }
+
+        h1 { font-size: 1.6rem; text-align: center; text-transform: uppercase; margin: 20px 0; line-height: 1.2; }
+        .amarelo { background: #fff200; padding: 0 5px; }
+
+        /* --- CARROSSEL BANNER GRANDE --- */
+        .carousel-area {
+            width: 100%; overflow: hidden; margin: 20px 0; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .carousel-track {
+            display: flex; width: calc(100% * 6); animation: scrollBanner 20s linear infinite;
+        }
+        .carousel-track img { width: calc(100% / 6); display: block; object-fit: contain; }
+
+        @keyframes scrollBanner {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-83.33%); }
+        }
+
+        /* --- BOTÃO PISCANTE --- */
+        .btn-venda {
+            display: block; background: linear-gradient(to bottom, #00ff4c, #00c227);
+            color: #fff; text-align: center; padding: 20px; border-radius: 50px;
+            text-decoration: none; font-weight: 900; font-size: 1.2rem;
+            margin: 25px 0; border-bottom: 5px solid #007a18;
+            animation: pulsar 1.5s infinite;
+        }
+        @keyframes pulsar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+
+        /* --- FAQ --- */
+        .faq-box { margin: 40px 0; }
+        .faq-item { border-bottom: 1px solid #eee; margin-bottom: 5px; }
+        .faq-pergunta {
+            width: 100%; text-align: left; padding: 15px; background: #f9f9f9;
+            border: none; font-weight: 700; cursor: pointer; display: flex;
+            justify-content: space-between; border-radius: 8px;
+        }
+        .faq-resposta { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: #fff; padding: 0 15px; }
+        .faq-resposta p { padding: 15px 0; color: #666; font-size: 0.9rem; }
+
+        /* --- OFERTA FINAL --- */
+        .oferta-final { background: #111; color: #fff; padding: 40px 20px; border-radius: 20px; text-align: center; margin-top: 40px; }
+        .preco-antigo { text-decoration: line-through; color: #999; font-size: 1.2rem; margin-bottom: 5px; display: block; }
+        .preco { font-size: 3.5rem; color: var(--verde); font-weight: 900; line-height: 1; margin-bottom: 10px; }
+
+        /* --- POPUP --- */
+        #sales-popup {
+            position: fixed; bottom: 20px; left: 20px; background: white;
+            padding: 10px 15px; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            display: flex; align-items: center; gap: 10px; transform: translateY(150%);
+            transition: 0.5s; border-left: 4px solid var(--verde); z-index: 2000;
+        }
+        #sales-popup.active { transform: translateY(0); }
+
+        footer { text-align: center; margin-top: 30px; color: #888; font-size: 0.8rem; padding-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <audio id="somVenda" src="https://assets.mixkit.co/active_storage/sfx/2354/2354-preview.mp3"></audio>
+
+    <div class="barra-top">⚠️ OFERTA TERMINA EM: <span id="timer">15:00</span></div>
+
+    <div class="container">
+        <h1>Sua Foto Comum em <span class="amarelo">Retrato Profissional</span> Agora Mesmo!</h1>
+
+        <img src="https://aws-assets.kiwify.com.br/cdn-cgi/image/fit=scale-down,width=1000/OHcmUGjUqnYTuQp/img_builder_b451200f-ef87-4594-962c-97b30f4e0933_a6b4335901f042718f1a7feb6d8a5b87.png" class="banner-principal">
+
+        <a href="https://pay.wiapy.com/69b1b89dcde713bf8d909a34" class="btn-venda">QUERO BAIXAR O PACK AGORA</a>
+
+        <p style="text-align: center; font-weight: 700; color: #444;">O que você vai receber:</p>
+        <ul style="margin: 20px 0; padding-left: 20px; font-weight: 500;">
+            <li>✅ Pack com Prompts Secretos (Copiar e Colar)</li>
+            <li>✅ Tutorial para usar no celular ou PC</li>
+            <li>✅ Licença para Revenda das fotos</li>
+        </ul>
+
+        <div class="carousel-area">
+            <div class="carousel-track">
+                <img src="https://aws-assets.kiwify.com.br/cdn-cgi/image/fit=scale-down,width=1000/OHcmUGjUqnYTuQp/img_builder_46a26d54-edd2-48ca-8b92-17b9345dcc2f_dcea4a3c68704ceca1a91a4eda8e8b17.png">
+                <img src="https://aws-assets.kiwify.com.br/cdn-cgi/image/fit=scale-down,width=1000/OHcmUGjUqnYTuQp/img_builder_6d15b770-ae7c-4010-a106-c77db23bc34a_8ab05da4c0cf472c8c363751dcc6660c.png">
+                <img src="https://aws-assets.kiwify.com.br/cdn-cgi/image/fit=scale-down,width=1000/OHcmUGjUqnYTuQp/img_builder_7ca2fb5a-b29a-43d0-834b-73988d794e81_9cf2bcbfa79c4fb5810b3983b9d74df7.png">
+                <img src="https://aws-assets.kiwify.com.br/cdn-cgi/image/fit=scale-down,width=1000/OHcmUGjUqnYTuQp/img_builder_b699e8e8-ee7e-4b72-97a2-981cfe87cfd0_10462b086fc942d397fddaf5aa86866a.png">
+                <img src="https://aws-assets.kiwify.com.br/cdn-cgi/image/fit=scale-down,width=1000/OHcmUGjUqnYTuQp/img_builder_8fd7a368-22f3-4a98-a0e4-2a76bc242e72_9176184440874741be88d639356fbf22.png">
+                <img src="https://aws-assets.kiwify.com.br/cdn-cgi/image/fit=scale-down,width=1000/OHcmUGjUqnYTuQp/img_builder_a2e0cea4-91cf-4883-9ca6-99ed6bd1878d_636ce35becff4d4db915ca62774d95c6.png">
+            </div>
+        </div>
+
+        <div class="oferta-final">
+            <p>Pack Master</p>
+            <span class="preco-antigo">De R$ 97,00</span>
+            <div class="preco">R$ 37,00</div>
+            <p style="color: #fff; font-weight: 700; margin-bottom: 15px;">Acesso Vitalício - Promoção encerra em breve!</p>
+            <a href="https://pay.wiapy.com/69b1b89dcde713bf8d909a34" class="btn-venda" style="background: var(--vermelho); border-bottom-color: #800; margin: 0;">APROVEITAR AGORA</a>
+            <img src="https://apaixonadosporshihtzu.com/wp-content/uploads/2023/04/7dias-1.png.webp" width="100" style="margin-top: 15px;">
+        </div>
+
+        <div class="faq-box">
+            <h2 style="text-align: center; margin-bottom: 20px;">Dúvidas Frequentes</h2>
+            <div class="faq-item">
+                <button class="faq-pergunta" onclick="toggleFaq(this)">Como recebo o acesso? <span>+</span></button>
+                <div class="faq-resposta"><p>O envio é imediato para o seu e-mail logo após o pagamento.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-pergunta" onclick="toggleFaq(this)">Funciona no celular? <span>+</span></button>
+                <div class="faq-resposta"><p>Sim! Perfeito para usar em qualquer smartphone.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-pergunta" onclick="toggleFaq(this)">Tem garantia? <span>+</span></button>
+                <div class="faq-resposta"><p>Sim, 7 dias de garantia total.</p></div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Copyright © 2026 - Todos os direitos reservados</p>
+        </footer>
+    </div>
+
+    <div id="sales-popup">
+        <div style="font-size: 20px;">🛒</div>
+        <div><strong id="p-nome">Ana Luiza</strong> <span>acabou de comprar!</span></div>
+    </div>
+
+    <script>
+        function toggleFaq(btn) {
+            const resposta = btn.nextElementSibling;
+            const span = btn.querySelector('span');
+            if (resposta.style.maxHeight) {
+                resposta.style.maxHeight = null; span.textContent = '+';
+            } else {
+                document.querySelectorAll('.faq-resposta').forEach(r => r.style.maxHeight = null);
+                document.querySelectorAll('.faq-pergunta span').forEach(s => s.textContent = '+');
+                resposta.style.maxHeight = resposta.scrollHeight + "px"; span.textContent = '-';
+            }
+        }
+
+        let tempo = 900;
+        setInterval(() => {
+            let min = Math.floor(tempo / 60); let seg = tempo % 60;
+            document.getElementById('timer').textContent = `${min}:${seg < 10 ? '0' : ''}${seg}`;
+            if (tempo > 0) tempo--;
+        }, 1000);
+
+        // Lista com 7 mulheres e 3 homens
+        const nomes = ["Mariana", "Fernanda", "Juliana", "Beatriz", "Camila", "Patrícia", "Luciana", "Ricardo", "Marcos", "Thiago"];
+        const som = document.getElementById('somVenda');
+        
+        setInterval(() => {
+            const popup = document.getElementById('sales-popup');
+            document.getElementById('p-nome').textContent = nomes[Math.floor(Math.random() * nomes.length)];
+            som.play().catch(() => {}); 
+            popup.classList.add('active');
+            setTimeout(() => popup.classList.remove('active'), 4000);
+        }, 10000);
+    </script>
+</body>
+</html>
